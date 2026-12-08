@@ -1,0 +1,243 @@
+
+/* =================================
+   NASM-CPT 學習網站
+   網站基本設定
+================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, "Microsoft JhengHei", sans-serif;
+  background: #f3f6fa;
+  color: #263445;
+  line-height: 1.7;
+}
+
+/* =================================
+   網站頂部
+================================= */
+
+.site-header {
+  background: linear-gradient(135deg, #142b45, #286080);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.site-header h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.site-header p {
+  font-size: 15px;
+  color: #d5e5f1;
+}
+
+/* =================================
+   導覽列
+================================= */
+
+.main-nav {
+  background: #ffffff;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.main-nav a {
+  color: #263f59;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.main-nav a:hover {
+  background: #e4eef7;
+  color: #1475a8;
+}
+
+/* =================================
+   主要內容
+================================= */
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+/* =================================
+   歡迎區域
+================================= */
+
+.welcome {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 20px rgba(30, 50, 70, 0.06);
+}
+
+.welcome h2 {
+  font-size: 27px;
+  color: #1b4261;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: #647487;
+  max-width: 750px;
+  margin: auto;
+}
+
+/* =================================
+   學習卡片排列
+================================= */
+
+.learning-sections {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+/* =================================
+   每個學習卡片
+================================= */
+
+.learning-card {
+  background: white;
+  border-radius: 15px;
+  padding: 28px;
+  box-shadow: 0 5px 18px rgba(30, 50, 70, 0.06);
+  border: 1px solid #e5ebf1;
+  transition: transform 0.25s, box-shadow 0.25s;
+  scroll-margin-top: 90px;
+}
+
+.learning-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(30, 50, 70, 0.12);
+}
+
+.learning-card h2 {
+  color: #1c5275;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.learning-card p {
+  color: #718094;
+  margin-bottom: 10px;
+}
+
+.learning-card ul {
+  padding-left: 22px;
+  margin: 12px 0;
+}
+
+.learning-card li {
+  margin-bottom: 5px;
+}
+
+/* =================================
+   按鈕
+================================= */
+
+button {
+  background: #23658c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #174764;
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #f0a83b;
+  outline-offset: 3px;
+}
+
+/* =================================
+   網站底部
+================================= */
+
+footer {
+  background: #172d43;
+  color: #d9e5ef;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 35px;
+  font-size: 14px;
+}
+
+/* =================================
+   手機版及平板版
+================================= */
+
+@media (max-width: 768px) {
+
+  .site-header {
+    padding: 32px 15px;
+  }
+
+  .site-header h1 {
+    font-size: 25px;
+  }
+
+  .main-nav {
+    position: relative;
+    gap: 5px;
+  }
+
+  .main-nav a {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+
+  .learning-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    padding: 28px 18px;
+  }
+
+  .welcome h2 {
+    font-size: 22px;
+  }
+
+  .learning-card {
+    padding: 23px;
+  }
+}
