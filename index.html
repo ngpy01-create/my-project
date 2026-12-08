@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NASM-CPT 學習及考試溫習平台</title>
+
+  <meta name="description"
+    content="NASM-CPT 中英對照學習平台：人體解剖、肌肉起點止點、42個動作及考試重點。">
+
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <h1>NASM-CPT 學習平台</h1>
+    <p>NASM Certified Personal Trainer Study Platform</p>
+  </header>
+
+  <nav class="main-nav">
+    <a href="#home">首頁 Home</a>
+    <a href="#anatomy">人體解剖 Anatomy</a>
+    <a href="#planes">人體平面 Body Planes</a>
+    <a href="#muscles">肌肉知識 Muscles</a>
+    <a href="#movements">42個動作 42 Movements</a>
+    <a href="#quiz">考試練習 Quiz</a>
+  </nav>
+
+  <main id="home">
+
+    <section class="welcome">
+      <h2>歡迎進入 NASM-CPT 溫習世界</h2>
+      <p>
+        以中英對照方式學習人體解剖、肌肉功能及運動動作，
+        幫助你準備 NASM-CPT 考試。
+      </p>
+    </section>
+
+    <section class="learning-sections">
+
+      <article class="learning-card" id="anatomy">
+        <h2>人體 3D 解剖</h2>
+        <p>3D Human Anatomy</p>
+        <p>認識人體骨骼、肌肉及關節位置。</p>
+        <button onclick="showMessage('3D 人體解剖')">
+          開始學習
+        </button>
+      </article>
+
+      <article class="learning-card" id="planes">
+        <h2>人體三大平面</h2>
+        <p>Three Anatomical Planes</p>
+        <ul>
+          <li>矢狀面 Sagittal Plane</li>
+          <li>額狀面 Frontal Plane</li>
+          <li>橫斷面 Transverse Plane</li>
+        </ul>
+        <button onclick="showMessage('人體三大平面')">
+          開始學習
+        </button>
+      </article>
+
+      <article class="learning-card" id="muscles">
+        <h2>肌肉起點及止點</h2>
+        <p>Muscle Origin & Insertion</p>
+        <p>認識主要肌肉的起點、止點及功能。</p>
+        <button onclick="showMessage('肌肉起點及止點')">
+          開始學習
+        </button>
+      </article>
+
+      <article class="learning-card" id="movements">
+        <h2>42 個運動動作</h2>
+        <p>42 Exercise Movements</p>
+        <p>學習動作、主要發力肌肉及肌肉功能。</p>
+        <button onclick="showMessage('42個運動動作')">
+          開始學習
+        </button>
+      </article>
+
+      <article class="learning-card" id="quiz">
+        <h2>NASM-CPT 考試練習</h2>
+        <p>NASM-CPT Practice Quiz</p>
+        <p>透過選擇題測試學習成果。</p>
+        <button onclick="showMessage('考試練習')">
+          開始練習
+        </button>
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>NASM-CPT Study Platform | 中英對照學習平台</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
