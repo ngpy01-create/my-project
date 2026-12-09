@@ -844,8 +844,9 @@ if (container) {
     z-index:2;
   `;
 
-  credit.textContent =
-    "Écorché | CC BY-SA 4.0 | BodyParts3D and Z-Anatomy";
+  
+credit.textContent =
+"Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.";
 
   container.appendChild(credit);
 
