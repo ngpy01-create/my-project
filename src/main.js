@@ -214,6 +214,163 @@ if (container) {
       originalCameraPosition = camera.position.clone();
       originalTarget = controls.target.clone();
 
+      // =================================
+      // 3D 人體肌肉點擊互動系統
+      // =================================
+
+      const raycaster = new THREE.Raycaster();
+      const mouse = new THREE.Vector2();
+
+      let selectedMesh = null;
+      let originalMaterial = null;
+
+      // 建立肌肉資料顯示面板
+      const infoPanel = document.createElement("div");
+
+      infoPanel.style.cssText = `
+        position:absolute;
+        top:15px;
+        right:15px;
+        width:230px;
+        max-width:45%;
+        padding:15px;
+        background:white;
+        border-radius:12px;
+        box-shadow:0 3px 15px #0002;
+        z-index:5;
+        color:#243447;
+        font-size:14px;
+      `;
+
+      infoPanel.innerHTML = `
+        <h3 style="margin:0 0 10px;color:#b45353">
+          Muscle Explorer
+        </h3>
+        <p>請用滑鼠點擊人體肌肉。</p>
+        <p>Click a muscle to explore.</p>
+        <hr>
+        <div id="muscleDetails">
+          等待選擇肌肉...
+        </div>
+      `;
+
+      container.appendChild(infoPanel);
+
+      // 恢復之前選擇的肌肉材質
+      function restoreMuscle() {
+
+        if (selectedMesh && originalMaterial) {
+          selectedMesh.material = originalMaterial;
+        }
+
+        selectedMesh = null;
+        originalMaterial = null;
+
+      }
+
+      // 滑鼠點擊人體
+      renderer.domElement.addEventListener(
+        "click",
+        function(event) {
+
+          const rect =
+            renderer.domElement.getBoundingClientRect();
+
+          mouse.x =
+            ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+          mouse.y =
+            -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+          raycaster.setFromCamera(mouse, camera);
+
+          const hits = raycaster.intersectObject(
+            human,
+            true
+          );
+
+          if (!hits.length) return;
+
+          const mesh = hits[0].object;
+
+          if (!mesh.isMesh) return;
+
+          restoreMuscle();
+
+          selectedMesh = mesh;
+
+          originalMaterial = mesh.material;
+
+          // 複製材質，避免改動原始模型
+          const materials = Array.isArray(mesh.material)
+            ? mesh.material.map(m => m.clone())
+            : mesh.material.clone();
+
+          mesh.material = materials;
+
+          const materialList = Array.isArray(materials)
+            ? materials
+            : [materials];
+
+          materialList.forEach(mat => {
+
+            if (mat.emissive) {
+              mat.emissive.set(0xff6600);
+              mat.emissiveIntensity = 0.8;
+            } else if (mat.color) {
+              mat.color.multiplyScalar(1.5);
+            }
+
+          });
+
+          // 顯示模型內實際名稱
+          let hierarchy = [];
+          let current = mesh;
+
+          while (current && current !== human) {
+            if (current.name) {
+              hierarchy.unshift(current.name);
+            }
+            current = current.parent;
+          }
+
+          const muscleName =
+            mesh.name || "Unnamed Mesh";
+
+          const details =
+            document.getElementById("muscleDetails");
+
+          details.innerHTML = `
+            <h3 style="color:#b45353">
+              ${muscleName}
+            </h3>
+
+            <p><b>中文名稱：</b>待確認解剖結構</p>
+
+            <hr>
+
+            <p><b>Origin 起點</b></p>
+            <p>待建立準確肌肉資料</p>
+
+            <p><b>Insertion 止點</b></p>
+            <p>待建立準確肌肉資料</p>
+
+            <p><b>Action 功能</b></p>
+            <p>待建立準確肌肉資料</p>
+
+            <hr>
+
+            <small>
+              Model hierarchy:<br>
+              ${hierarchy.join(" → ")}
+            </small>
+          `;
+
+        }
+      );
+
+      console.log("肌肉點擊系統已啟動");
+
       loading.textContent =
         "3D 人體模型載入成功！可以旋轉及放大。";
 
