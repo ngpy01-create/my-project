@@ -88,23 +88,59 @@ if (container) {
 
       scene.add(human);
 
-      // 只顯示肌肉系統
-      const systems = [
-        "skin",
-        "skeleton",
-        "muscles",
-        "organs",
-        "vessels",
-        "nerves"
-      ];
+     
+// 顯示皮膚及肌肉層
+const skin = human.getObjectByName("skin");
+const muscles = human.getObjectByName("muscles");
 
-      systems.forEach((name) => {
-        const group = human.getObjectByName(name);
+// 顯示皮膚，讓頭部可以出現
+if (skin) {
+  skin.visible = true;
 
-        if (group) {
-          group.visible = name === "muscles";
-        }
+  skin.traverse((obj) => {
+    if (obj.isMesh) {
+      const materials = Array.isArray(obj.material)
+        ? obj.material
+        : [obj.material];
+
+      materials.forEach((mat) => {
+        mat.transparent = true;
+        mat.opacity = 0.15;
+        mat.depthWrite = false;
+        mat.needsUpdate = true;
       });
+    }
+  });
+}
+
+// 顯示肌肉，並調整為紅粉色
+if (muscles) {
+  muscles.visible = true;
+
+  muscles.traverse((obj) => {
+    if (obj.isMesh) {
+      const materials = Array.isArray(obj.material)
+        ? obj.material
+        : [obj.material];
+
+      materials.forEach((mat) => {
+        if (mat.color) {
+          mat.color.set(0xc96b65);
+        }
+
+        mat.needsUpdate = true;
+      });
+    }
+  });
+}
+
+// 隱藏其他系統
+["skeleton", "organs", "vessels", "nerves"]
+  .forEach((name) => {
+    const group = human.getObjectByName(name);
+    if (group) group.visible = false;
+  });
+
 
       loadingText.textContent =
         "3D 人體肌肉模型載入完成";
