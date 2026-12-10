@@ -752,9 +752,11 @@ if (container) {
 
       showMuscle(mesh);
 
-      console.log(
-        "選取肌肉:",
-        mesh.userData.name
+     const info = getMuscleInfo(mesh);
+
+console.log("成功選取肌肉:", info.name);
+console.log("肌肉層次:", info.layer);
+console.log("左右位置:", info.side);
       );
 
     }
