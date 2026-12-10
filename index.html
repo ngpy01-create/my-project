@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
@@ -42,33 +42,78 @@
     <section class="learning-sections">
 
       <article class="learning-card" id="anatomy">
+
         <h2>人體 3D 解剖</h2>
-        
-<div class="anatomy-section">
-  <h2>3D Human Anatomy 人體解剖</h2>
 
-  <p>
-    Rotate the human body to explore anatomy.
-    旋轉人體，認識人體結構。
-  </p>
+        <div class="anatomy-section">
 
-  <div id="anatomy3d">
-    <div id="loading3d">
-      Loading 3D Anatomy...
-      正在載入 3D 人體模型...
-    </div>
-  </div>
+          <h2>3D Human Anatomy 人體解剖</h2>
 
-  <div class="anatomy-controls">
-    <button id="reset3d">Reset View 重設視角</button>
-  </div>
-</div>
+          <p>
+            Rotate the human body to explore anatomy.
+            旋轉人體，認識人體結構。
+          </p>
+
+          <div id="anatomy3d">
+            <div id="loading3d">
+              Loading 3D Anatomy...
+              正在載入 3D 人體模型...
+            </div>
+          </div>
+
+          <div class="anatomy-controls">
+
+            <button id="reset3d">
+              Reset View 重設視角
+            </button>
+
+            <button id="togglePanel">
+              顯示／隱藏肌肉資料
+            </button>
+
+          </div>
+
+          <div class="layer-controls">
+
+            <h3>人體結構顯示 Layers</h3>
+
+            <label>
+              <input type="checkbox" id="showSkeleton" checked>
+              骨骼 Skeleton
+            </label>
+
+            <label>
+              <input type="checkbox" id="showDeep" checked>
+              深層肌肉 Deep Muscles
+            </label>
+
+            <label>
+              <input type="checkbox" id="showSuperficial" checked>
+              表層肌肉 Superficial Muscles
+            </label>
+
+          </div>
+
+          <div class="muscle-information">
+
+            <h3>肌肉解剖資料 Muscle Information</h3>
+
+            <div id="muscleDetails">
+              <p>請在 3D 人體模型上點選肌肉。</p>
+              <p>Click an individual muscle to view its information.</p>
+            </div>
+
+          </div>
+
+        </div>
 
         <p>3D Human Anatomy</p>
         <p>認識人體骨骼、肌肉及關節位置。</p>
+
         <button onclick="showMessage('3D 人體解剖')">
           開始學習
         </button>
+
       </article>
 
       <article class="learning-card" id="planes">
@@ -123,3 +168,4 @@
 
 </body>
 </html>
+```
