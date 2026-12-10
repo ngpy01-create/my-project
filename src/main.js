@@ -351,12 +351,16 @@ if (container) {
 
   }
 
+
+// ========================================
+// NASM-CPT 肌肉解剖資料庫
+// ========================================
+
 function getAnatomyInfo(name) {
 
-  const n = name.toLowerCase();
+  const n = String(name || "").toLowerCase();
 
   // 肱二頭肌 Biceps Brachii
-
   if (n.includes("biceps brachii")) {
 
     if (n.includes("long head")) {
@@ -366,7 +370,7 @@ function getAnatomyInfo(name) {
         insertion: "橈骨粗隆 Radial tuberosity；並經肱二頭肌腱膜連接前臂筋膜",
         action: "屈肘、前臂旋後；協助肩關節屈曲",
         innervation: "肌皮神經 Musculocutaneous nerve (C5–C6)",
-        exam: "長頭起於盂上結節；主要功能包括屈肘及前臂旋後。"
+        exam: "長頭起於肩胛骨盂上結節；主要功能包括屈肘及前臂旋後。"
       };
     }
 
@@ -377,13 +381,12 @@ function getAnatomyInfo(name) {
         insertion: "橈骨粗隆 Radial tuberosity；並經肱二頭肌腱膜連接前臂筋膜",
         action: "屈肘、前臂旋後；協助肩關節屈曲",
         innervation: "肌皮神經 Musculocutaneous nerve (C5–C6)",
-        exam: "短頭起於喙突；長頭與短頭共同完成屈肘及前臂旋後。"
+        exam: "短頭起於肩胛骨喙突；與長頭共同完成屈肘及前臂旋後。"
       };
     }
   }
 
   // 肱三頭肌 Triceps Brachii
-
   if (n.includes("triceps brachii")) {
 
     if (n.includes("long head")) {
@@ -391,9 +394,9 @@ function getAnatomyInfo(name) {
         chinese: "肱三頭肌－長頭",
         origin: "肩胛骨盂下結節 Infraglenoid tubercle of scapula",
         insertion: "尺骨鷹嘴 Olecranon process of ulna",
-        action: "伸肘；協助肩關節伸展及內收",
+        action: "伸展肘關節；協助肩關節伸展及內收",
         innervation: "橈神經 Radial nerve (C6–C8)",
-        exam: "長頭跨越肩關節，因此除了伸肘，也參與肩關節伸展及內收。"
+        exam: "長頭跨越肩關節，除了伸肘，也參與肩關節伸展及內收。"
       };
     }
 
@@ -404,7 +407,7 @@ function getAnatomyInfo(name) {
         insertion: "尺骨鷹嘴 Olecranon process of ulna",
         action: "伸展肘關節 Elbow extension",
         innervation: "橈神經 Radial nerve (C6–C8)",
-        exam: "外側頭是肘關節伸展的主要肌肉之一。"
+        exam: "外側頭參與肘關節伸展。"
       };
     }
 
@@ -415,15 +418,20 @@ function getAnatomyInfo(name) {
         insertion: "尺骨鷹嘴 Olecranon process of ulna",
         action: "伸展肘關節 Elbow extension",
         innervation: "橈神經 Radial nerve (C6–C8)",
-        exam: "內側頭參與所有肘關節伸展動作。"
+        exam: "內側頭參與肘關節伸展。"
       };
     }
   }
 
+  // 尚未建立資料的肌肉
   return null;
 }
 
-  
+
+// ========================================
+// 顯示肌肉解剖資料
+// ========================================
+
 function showMuscle(mesh) {
 
   const info = getMuscleInfo(mesh);
@@ -435,9 +443,7 @@ function showMuscle(mesh) {
 
   addDetail(
     "中文名稱",
-    anatomy
-      ? anatomy.chinese
-      : translateMuscle(info.name)
+    anatomy ? anatomy.chinese : translateMuscle(info.name)
   );
 
   addDetail("Side 左右側", info.side);
@@ -469,7 +475,9 @@ function showMuscle(mesh) {
     anatomy ? anatomy.exam : "資料尚待建立"
   );
 
-    addDetail("FMA ID", info.fma);
+  addDetail("FMA ID", info.fma);
+
+}
 
 }
   
