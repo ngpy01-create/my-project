@@ -469,11 +469,10 @@ function showMuscle(mesh) {
     anatomy ? anatomy.exam : "資料尚待建立"
   );
 
-  addDetail("FMA ID", info.fma);
+    addDetail("FMA ID", info.fma);
 
 }
-
-  }
+  
 
   // ======================================
   // 11. 載入 Écorché 人體模型
