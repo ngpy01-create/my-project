@@ -29,7 +29,7 @@ if (container) {
   `;
 
   // ======================================
-  // 2. 建立 3D 場景
+  // 2. 建立場景
   // ======================================
 
   const scene = new THREE.Scene();
@@ -39,8 +39,8 @@ if (container) {
   const camera = new THREE.PerspectiveCamera(
     40,
     1,
-    0.01,
-    100
+    0.001,
+    1000
   );
 
   const renderer = new THREE.WebGLRenderer({
@@ -68,7 +68,7 @@ if (container) {
   container.appendChild(renderer.domElement);
 
   // ======================================
-  // 3. 人體旋轉
+  // 3. 人體旋轉控制
   // ======================================
 
   const controls = new OrbitControls(
@@ -77,15 +77,12 @@ if (container) {
   );
 
   controls.enableDamping = true;
-
   controls.dampingFactor = 0.06;
 
   controls.minDistance = 0.5;
-
   controls.maxDistance = 10;
 
   controls.enableZoom = true;
-
   controls.enablePan = true;
 
   // ======================================
@@ -106,7 +103,6 @@ if (container) {
   );
 
   light1.position.set(4,6,5);
-
   scene.add(light1);
 
   const light2 = new THREE.DirectionalLight(
@@ -115,7 +111,6 @@ if (container) {
   );
 
   light2.position.set(-4,3,-5);
-
   scene.add(light2);
 
   // ======================================
@@ -141,7 +136,7 @@ if (container) {
   container.appendChild(loading);
 
   // ======================================
-  // 6. Muscle Explorer
+  // 6. Muscle Explorer 面板
   // ======================================
 
   const panel = document.createElement("div");
@@ -252,26 +247,21 @@ if (container) {
   let human = null;
 
   let skeletonMeshes = [];
-
   let deepMeshes = [];
-
   let superficialMeshes = [];
-
   let muscleMeshes = [];
 
   let selectedMesh = null;
-
   let savedMaterial = null;
 
   let initialCamera = null;
-
   let initialTarget = null;
 
   const details =
     panel.querySelector("#muscleDetails");
 
   // ======================================
-  // 8. 搜尋肌肉資料
+  // 8. 肌肉資料
   // ======================================
 
   function getMuscleInfo(mesh) {
@@ -279,25 +269,18 @@ if (container) {
     const data = mesh.userData || {};
 
     return {
-
       name: data.name || mesh.name || "Unknown",
-
       layer: data.layer || "Unknown",
-
       side: data.side || "Unknown",
-
       source: data.source || "Unknown",
-
       fma: data.fma || "Not available",
-
       group: data.group || ""
-
     };
 
   }
 
   // ======================================
-  // 9. 中英文名稱
+  // 9. 中英文肌肉名稱
   // ======================================
 
   function translateMuscle(name) {
@@ -307,49 +290,27 @@ if (container) {
     const dictionary = [
 
       [/biceps brachii/,"肱二頭肌"],
-
       [/triceps brachii/,"肱三頭肌"],
-
       [/brachialis/,"肱肌"],
-
       [/deltoid/,"三角肌"],
-
       [/pectoralis major/,"胸大肌"],
-
       [/pectoralis minor/,"胸小肌"],
-
       [/rectus abdominis/,"腹直肌"],
-
       [/external oblique/,"腹外斜肌"],
-
       [/internal oblique/,"腹內斜肌"],
-
       [/transversus abdominis/,"腹橫肌"],
-
       [/latissimus dorsi/,"背闊肌"],
-
       [/trapezius/,"斜方肌"],
-
       [/gluteus maximus/,"臀大肌"],
-
       [/gluteus medius/,"臀中肌"],
-
       [/gluteus minimus/,"臀小肌"],
-
       [/rectus femoris/,"股直肌"],
-
       [/vastus lateralis/,"股外側肌"],
-
       [/vastus medialis/,"股內側肌"],
-
       [/vastus intermedius/,"股中間肌"],
-
       [/biceps femoris/,"股二頭肌"],
-
       [/gastrocnemius/,"腓腸肌"],
-
       [/soleus/,"比目魚肌"],
-
       [/tibialis anterior/,"脛骨前肌"]
 
     ];
@@ -398,17 +359,14 @@ if (container) {
 
     addDetail("English Name",info.name);
 
-    addDetail("中文名稱",translateMuscle(info.name));
-
     addDetail(
-      "Side 左右側",
-      info.side
+      "中文名稱",
+      translateMuscle(info.name)
     );
 
-    addDetail(
-      "Layer 肌肉層",
-      info.layer
-    );
+    addDetail("Side 左右側",info.side);
+
+    addDetail("Layer 肌肉層",info.layer);
 
     addDetail(
       "Origin 起點",
@@ -425,22 +383,17 @@ if (container) {
       "下一階段建立解剖資料"
     );
 
-    addDetail(
-      "FMA ID",
-      info.fma
-    );
+    addDetail("FMA ID",info.fma);
 
   }
 
   // ======================================
-  // 11. 載入 Écorché
+  // 11. 載入 Écorché 人體模型
   // ======================================
 
   const loader = new GLTFLoader();
 
   loader.setMeshoptDecoder(MeshoptDecoder);
-
-  // 模型已放在 my-project 最外層
 
   const modelURL = "./ecorche.meshopt.glb";
 
@@ -452,9 +405,6 @@ if (container) {
 
       human = gltf.scene;
 
-      // 使用外層容器移動模型，
-      // 保留 GLB 原本的 0.0001 比例。
-
       const modelHolder = new THREE.Group();
 
       scene.add(modelHolder);
@@ -463,7 +413,7 @@ if (container) {
 
       human.updateMatrixWorld(true);
 
-      // 收集獨立結構
+      // 收集獨立骨骼及肌肉
 
       human.traverse(obj => {
 
@@ -471,13 +421,16 @@ if (container) {
 
         const info = getMuscleInfo(obj);
 
-        if (info.layer === "skeleton") {
+        const layer =
+          String(info.layer).toLowerCase();
+
+        if (layer.includes("skeleton")) {
 
           skeletonMeshes.push(obj);
 
         }
 
-        else if (info.layer === "deep muscles") {
+        else if (layer.includes("deep")) {
 
           deepMeshes.push(obj);
 
@@ -485,7 +438,7 @@ if (container) {
 
         }
 
-        else if (info.layer === "superficial muscles") {
+        else if (layer.includes("superficial")) {
 
           superficialMeshes.push(obj);
 
@@ -569,7 +522,7 @@ if (container) {
 
       initialTarget = controls.target.clone();
 
-      // 顯示載入成功
+      // 載入成功
 
       loading.textContent =
         "Écorché 人體載入成功";
@@ -580,10 +533,12 @@ if (container) {
 
       muscleMeshes.forEach(mesh => {
 
+        const info = getMuscleInfo(mesh);
+
         console.log(
-          mesh.userData.name,
-          mesh.userData.layer,
-          mesh.userData.side
+          info.name,
+          info.layer,
+          info.side
         );
 
       });
@@ -633,21 +588,15 @@ if (container) {
       panel.querySelector("#showSuperficial").checked;
 
     skeletonMeshes.forEach(mesh => {
-
       mesh.visible = skeletonOn;
-
     });
 
     deepMeshes.forEach(mesh => {
-
       mesh.visible = deepOn;
-
     });
 
     superficialMeshes.forEach(mesh => {
-
       mesh.visible = superficialOn;
-
     });
 
   }
@@ -752,12 +701,13 @@ if (container) {
 
       showMuscle(mesh);
 
-     const info = getMuscleInfo(mesh);
+      const info = getMuscleInfo(mesh);
 
-console.log("成功選取肌肉:", info.name);
-console.log("肌肉層次:", info.layer);
-console.log("左右位置:", info.side);
-      );
+      console.log("成功選取肌肉:",info.name);
+
+      console.log("肌肉層次:",info.layer);
+
+      console.log("左右位置:",info.side);
 
     }
   );
@@ -846,9 +796,8 @@ console.log("左右位置:", info.side);
     z-index:2;
   `;
 
-  
-credit.textContent =
-"Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.";
+  credit.textContent =
+    "Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.";
 
   container.appendChild(credit);
 
